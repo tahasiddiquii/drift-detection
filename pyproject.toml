@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "drift-detection"
+version = "0.1.0"
+description = "Data & prediction drift monitoring: per-feature PSI and KS statistics rolled up to a dataset verdict, validated on labeled batches with a gate that no real drift is ever missed. Pure numpy/pandas, fully offline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Taha Siddiqui", email = "work.tahasiddiqui@gmail.com" }]
+keywords = [
+  "machine-learning", "mlops", "drift-detection", "data-drift", "monitoring",
+  "psi", "kolmogorov-smirnov", "observability", "model-monitoring", "python",
+]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "pydantic>=2.7",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "pytest>=8.2", "pre-commit>=3.7"]
+
+[project.scripts]
+drift-detect = "drift_detect.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tahasiddiquii/drift-detection"
+Source = "https://github.com/tahasiddiquii/drift-detection"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/drift_detect"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "B008", "UP042"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+addopts = "-q"
+testpaths = ["tests"]

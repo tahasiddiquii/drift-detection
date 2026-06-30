@@ -1,0 +1,10 @@
+services:
+  eval:
+    build: .
+    image: drift-detection:latest
+    command: ["eval"]
+
+  monitor:
+    build: .
+    image: drift-detection:latest
+    command: ["monitor"]
